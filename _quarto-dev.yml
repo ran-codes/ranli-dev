@@ -1,0 +1,4 @@
+# Loaded only by scripts/preview.bat (--profile dev). Drafts render in local preview;
+# CI uses no profile, so _quarto.yml draft-mode: gone applies there.
+website:
+  draft-mode: visible
