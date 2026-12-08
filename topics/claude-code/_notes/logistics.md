@@ -8,7 +8,7 @@ Accounts, eligibility and badge ownership for the Claude Certified Architect –
 |---|---|---|
 | Credly | Personal account, with the Drexel email added as a second email | Holds the cert badge |
 | Courses | Claude Academy, signed in with the personal Claude Pro account | Completion badges on Academy's "Your journey" page, **not Credly** |
-| Cert exam | Partner Skilljar, with the Drexel email (works only if Drexel is a partner) | Credly, via the Drexel email |
+| Cert exam | Partner Skilljar, with the Drexel email (confirmed working) | Credly, via the Drexel email |
 
 Academy badges can't go to Credly. Academy issues them itself, and you can share them to LinkedIn or download them as PDFs ([Academy FAQ](https://academy.claude.com/help/faq)). They're tied to the personal Claude account, so they stay with you anyway.
 
@@ -32,8 +32,7 @@ Courses give completion badges only, not the cert.
 
 ## TODO
 
-- [ ] Find out if Drexel is a Claude Partner Network member, i.e. whether the Drexel email works at the partner login
-- [ ] If not, decide: a partner employer or partner org, or wait for public access
+- [x] The Drexel email works at the partner login (confirmed 2026-12-08)
 
 ## Keeping the badge after a job change
 
