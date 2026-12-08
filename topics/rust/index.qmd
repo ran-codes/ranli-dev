@@ -1,6 +1,5 @@
 ---
 title: "Rust"
-toc: false
 description: "Cargo, crates, compiling, building and caching."
 date-modified: "2026-11-03"
 listing:
