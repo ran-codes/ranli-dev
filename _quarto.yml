@@ -7,6 +7,7 @@ website:
   title: "Ran Li"
   
   site-url: "https://ranli.dev"
+  draft-mode: gone
   description: "Ran Li — software engineering, AI harness development, web development, data engineering, and public health analytics."
   image: profile.jpg
   open-graph: true
