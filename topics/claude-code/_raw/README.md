@@ -2,11 +2,7 @@
 
 Frozen copies of the exam guide and recommended study material, kept as-is for reference.
 
-## Where things live
-
-- **Courses** → [Claude Academy](https://academy.claude.com/courses). Sign in with your Claude account. Courses give completion badges, not the cert.
-- **Cert exam** → the partner Skilljar site: [exam page](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification/486716). It has a separate partner login.
-  - Open only to emails at Claude Partner Network orgs ([FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications)). Others go through the [access request page](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-access-request).
+Accounts, eligibility and where things live: see [`../_notes/logistics.md`](../_notes/logistics.md).
 
 - `0_exam_guide/`: Claude Certified Architect – Foundations exam guide (PDF + markdown)
   - Source: [exam page](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification/486716)

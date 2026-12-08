@@ -4,7 +4,7 @@ description: "Study plan and status for the Claude Certified Architect – Found
 date-modified: "2026-11-09"
 ---
 
-Tracked in [ran-codes/ranli-dev#44](https://github.com/ran-codes/ranli-dev/issues/44). Exam page: [Claude Certified Architect – Foundations](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification/486716).
+Tracked in [ran-codes/ranli-dev#44](https://github.com/ran-codes/ranli-dev/issues/44). Logistics (accounts, eligibility, badge): `topics/claude-code/_notes/logistics.md` in the repo.
 
 ## Plan
 
