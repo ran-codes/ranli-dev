@@ -1,5 +1,6 @@
 ---
 title: "Claude Code"
+toc: false
 description: "Sessions, turns, tool calls — and the Claude architect certification."
 date-modified: "2026-11-09"
 listing:

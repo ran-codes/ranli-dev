@@ -58,6 +58,7 @@ format:
 
 filters:
   - scripts/topics-badges.lua
+  - scripts/topics-breadcrumbs.lua
 
 execute:
   freeze: auto

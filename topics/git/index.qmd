@@ -1,5 +1,6 @@
 ---
 title: "Git and GitHub"
+toc: false
 description: "Repos, clones, config files and line endings."
 date-modified: "2026-11-02"
 listing:
