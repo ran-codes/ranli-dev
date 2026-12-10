@@ -2,7 +2,7 @@
 -- Quarto only builds breadcrumbs from a sidebar, and this site has none, so the trail is
 -- emitted into the body with Quarto's own breadcrumb markup and moved into the title block
 -- by a small script (Pandoc filters cannot reach the title block). Applies to
--- topics/<slug>/*.qmd; no-op everywhere else.
+-- topics/<slug>/*.qmd and *.md; no-op everywhere else.
 
 local function esc(s)
   return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
@@ -24,7 +24,7 @@ function Pandoc(doc)
   local input = quarto.doc.input_file
   if not dir or not input then return doc end
   local rel = input:sub(#dir + 2):gsub("\\", "/")
-  local slug, page = rel:match("^topics/([^/]+)/([^/]+)%.qmd$")
+  local slug, page = rel:match("^topics/([^/]+)/([^/]+)%.q?md$")
   if not slug then return doc end
 
   local topic_title = front_matter_title(dir .. "/topics/" .. slug .. "/index.qmd") or slug
