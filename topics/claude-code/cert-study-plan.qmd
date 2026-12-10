@@ -1,3 +1,9 @@
+---
+title: "Architect cert study plan"
+description: "How the exam guide breaks down, and the plan for working through it."
+date-modified: "2026-12-10"
+---
+
 | Pages | Section | Length |
 |---|---|---|
 | 1–4 | Intro and scenarios | 4 pages |
