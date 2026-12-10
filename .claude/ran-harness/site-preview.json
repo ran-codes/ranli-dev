@@ -1,0 +1,9 @@
+{
+  "sites": {
+    "site": {
+      "type": "quarto",
+      "dir": ".",
+      "run": "quarto preview --profile dev"
+    }
+  }
+}

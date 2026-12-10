@@ -1,4 +1,4 @@
-# Loaded only by scripts/preview.bat (--profile dev). Drafts render in local preview;
+# Loaded only by `just preview-quarto` (--profile dev, via .claude/ran-harness/site-preview.json). Drafts render in local preview;
 # CI uses no profile, so _quarto.yml draft-mode: gone applies there.
 website:
   draft-mode: visible
