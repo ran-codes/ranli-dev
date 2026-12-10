@@ -1,6 +1,6 @@
 ---
-title: "Architect cert study plan"
-description: "How the exam guide breaks down, and the plan for working through it."
+title: "Claude architect certification"
+description: "Study plan and status for the Claude Certified Architect – Foundations exam."
 date-modified: "2026-12-10"
 ---
 
