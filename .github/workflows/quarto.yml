@@ -27,6 +27,9 @@ on:
       - "docs/**"
       - "README.md"
       - "scripts/**"
+      # Draft folders (draft: true in their _metadata.yml) never publish, so edits there
+      # shouldn't spend Action minutes. Remove the line in the same commit that un-drafts.
+      - "topics/claude-code/**"
 
 concurrency:
   group: quarto-deploy
