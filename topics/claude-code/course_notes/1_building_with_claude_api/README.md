@@ -18,6 +18,15 @@
   - What the life cycle on the backend looks like
   - What are core concepts/covab
   - What are the core arguments in a 'call' to Claude
-- Section 2:
+- Section 2: Prompt Evaluation
+  - Prompt evaluation is a field of agentic engineering where we quantitatively and robusts test how well a prompt produces effect output
+  - There are a few major steps
+    - Draft prompt (e.g. \`Do a task)
+    - generate Test dataset of test cases for the prompt (e.g. task)
+    - For each case generate output by feeding prompt +  test case in to claude
+    - For each output score it (human, model, code)
+    - Summarize the output scores
+    - Iterate on draft and reapet comapre wiht rpeivous versions
+- Section 3: Prompt Engineering
+  - 
 
- 

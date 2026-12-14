@@ -53,11 +53,53 @@
 - helpers
   - `run_prompt(test_case)` 
   - `run_test_case(test_case)`
-    - contains run\_prompt()
+    - contains run_prompt()
     - scoring
     - returns results
   - `run_eval(dataset)`
-    - maps thoruhg dataset
+    - maps thorough dataset
     - ocmpile rsults
 
 ![](img/section-2-snip-3__grader-scores.png)
+
+
+
+## 2.5 Model based Grading
+
+- Usually returns a numeric signal  0-10
+- Grader types
+  - Code
+    - programatic evlaute results
+    - check things that can be coded for
+    - must return a signal 
+  - Model
+    - Ask a model to assigna  score to the output
+    - Tremendous flexibility
+  - Human
+    - Ask human to assign a score or compare two versions
+    - Useful for
+      - generla repsons quality
+      - UX
+      - Comprensiveness, depth, concise
+- Evaluation Criteria
+  - What are the 'indicators' of a good or bad output?
+  - For this examples we can use these three cirteria 
+    - Code Grader
+      - format (py, json, regex) - no commentary
+      - Valid syntax of the format
+    - Model Grader
+      - Task following - addressed model task withotu major code bugs
+- Implementation Notes
+  - Model grade
+    - helper funciton `grde_by_model(test_case, output)`
+      - includes a hard coded `eval_prompt` in this function
+      - Response wiht JSON sohuld include shape of output to include text `strnengths` , `weaknessess` , `reasoning` in addito to `score` because wiht only score modles reuslts are nota ss cuut and tend to center around 6 without reasons
+
+  
+
+## 2.6 Code based grading
+
+- Code grader
+  - smialir format jsut code your logic
+
+ 
