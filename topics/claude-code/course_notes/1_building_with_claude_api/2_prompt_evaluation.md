@@ -99,7 +99,8 @@
 
 ## 2.6 Code based grading
 
-- Code grader
+- Code grader  has simalir alyout to the model grading but instead of calling an API we write code to do the validation
+- major steps
   - smialir format jsut code your logic
 
  
