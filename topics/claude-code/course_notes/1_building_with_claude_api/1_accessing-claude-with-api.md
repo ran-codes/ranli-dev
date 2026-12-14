@@ -261,4 +261,4 @@ with client.messages.stream(
   - Claude defualtisn to isnterting comemtndaiory (header or feooter) we odnt wantthose!
 - Impelmetniaotn - can be done wiht a combinaiton of `stop sequence` with a `pre-filled assistant message`
 
-![](orca-paste-1797260866092-091a4451-394e-47f5-b5f0-acd7049cd534.png)
+![](img/section-1-snip-1__prefill-and-stop-sequence.png)
