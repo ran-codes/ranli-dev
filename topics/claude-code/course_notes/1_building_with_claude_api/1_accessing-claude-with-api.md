@@ -101,3 +101,164 @@ answer
 
 
 ```
+
+## 1.5 System Prompts
+
+- System prompts are a way to customize how Claude responds to user input
+  - E.g. Math tutor
+    - input is a math question
+      - want reponses to
+        - only hints not answer for first answer
+        - then walk throuhg solution
+      - never want response to
+        - give solution immediated
+        - tell student to go use a cacualtor
+  - This 'tone' instruction can be put into a `create` funciton call in the `system` argument
+
+```python
+messages = []
+add_user_message(messages, "How do I solve 5x + 2 = 3 for x?")
+
+system_prompt = """
+You are a patient math tutor.
+Do not directly answer a student's questions.
+Guide them to a solution step by step.
+"""
+
+client.messages.create(
+    model=model,
+    messages=messages,
+    max_tokens=1000,
+    system=system_prompt
+)
+```
+
+## 1.6 Temperature
+
+- CAVEAT - Claude Version
+  - Lesson works with haiku 4.5 and anthorpic packges < version 1. 
+  - This is depcreated in Claude 4.7 later models return errors as they dont have `temperature` arguement; to configure how much work claude puts into a response
+    - use prompt [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+    - effort parameter [https://platform.claude.com/docs/en/build-with-claude/effort](https://platform.claude.com/docs/en/build-with-claude/effort)
+- Review - Whole claude process
+  - Input text is broken up into small chunks/tokens
+  - prediction phase for what word phase in repsonse (probabliyes)
+  - sample phase (claude samples the problems to genereate output)
+- Prediction pobrblies
+  - e.g. next wrod has 8 oiptions witha  binomial disbturiton of probably
+  - We can contorl the sampling results through `temrpeature`
+- **Theory**: `Temperature` paramter effects the probablities (Theory)
+  - low temperature there is less noise (the the highest probability gets more value); If temperature is set to `0` the a repsonse will be `deterministic` -  claude will always select the token that has the highest initial probability
+  - high temperature - increases the changes that has lower initial porbability; e.g. the lowest proabbly token goes from 0% in `temp = 0` to mauybe 10% in `temp - 1` 
+  - low temrpeature = deterministic; high temperature  = more random
+- **Practice**: Different temperature for different tasks for example
+  - Low temperature (0-0.3)
+    - Factual response
+    - Coding assistant
+    - Data extraction
+    - Content Moderation
+  - Meidurm Temp (0.4-0.7)
+    - sumamrization
+    - Educaitonal contnet
+    - problem solving
+    - creatigve writing with cotnastins
+  - High Temp (0.8 - 1.0)
+    - brain storming
+    - creative writing
+    - marketing content
+    - Joke generation
+
+```python
+def chat(messages, system=None, temperature=1.0):
+    params = {
+        "model": model,
+        "max_tokens": 1000,
+        "messages": messages,
+        "temperature": temperature
+    }
+    
+    if system:
+        params["system"] = system
+    
+    message = client.messages.create(**params)
+    return message.content[0].text
+```
+
+## 1.7 Response Streaming
+
+- Standard Repsonse
+  - User messages -&gt; Cluade
+  - WAIT 10-30seconds for full reponse
+  - Then Calude -&gt; user interface
+  - BAD UI - pause for 10-30 seconds
+- Streaming response
+  - User message -&gt; Claude
+  - No wait Claude imeediate returns thigns
+    - Item 1 - initial repsonse - justa  ping tha tsay server got request
+    - Events - pieces of the generates reponse
+      - event 1 - uatumn
+      - event 2 - computing
+      - event 3 - is ...
+- Implementation
+  - ignore the `chat` function from before
+  - we basic
+    - list of messages
+    - bass to creat fucntion wiht stream True
+    - Lets break downt he event
+
+  
+- There are many event types but the most improtnat one is `RawContentBlockDeltaEvent` -
+  - chunk related ot the latest contetn block that was started 
+  - These contain actual text
+  - we want to extract text and send to our web App
+- Anthropic SDK includes a ergonimic stream functions
+  - list of messages
+  - add_user_message('prompt')
+  - `client.messages.stream` instead of `client.messages.create`
+  - 
+- Simple imeplemtinaotn
+
+```python
+with client.messages.stream(
+    model=model,
+    max_tokens=1000,
+    messages=messages
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="")
+```
+
+- We can also get ocmpelte emssae of conversaiton
+
+```python
+with client.messages.stream(
+    model=model,
+    max_tokens=1000,
+    messages=messages
+) as stream:
+    for text in stream.text_stream:
+        # Send each chunk to your client
+        pass
+    
+    # Get the complete message for database storage
+    final_message = stream.get_final_message()
+```
+
+## 1.8 Structured Data
+
+- CAVEAT - Claude Versions
+  - lesson works with haiku 4.5 (the modelt he course uses)
+  - claude 4.6 reutns JSON impleent  isntead using`structure outputs [https://platform.claude.com/docs/en/build-with-claude/structured-outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+- How does claude gerneate structured data
+- Example the app will generate some JSON like AWS EventBridge Rule
+  - click on a button to generate
+  - Inptu is types of rule 
+  - We want to display only the json int he app  not eh whole response from Claude; user will copy all
+- Archeitect
+  - we dotn want Claude to be very helpful
+  - we jsut want some very paritualr data nd ntohign else
+  - This is applciable tostructure data (JSON, bullet lsit of tasks, code)
+  - Claude defualtisn to isnterting comemtndaiory (header or feooter) we odnt wantthose!
+- Impelmetniaotn - can be done wiht a combinaiton of `stop sequence` with a `pre-filled assistant message`
+
+![](orca-paste-1797260866092-091a4451-394e-47f5-b5f0-acd7049cd534.png)

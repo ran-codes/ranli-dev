@@ -11,9 +11,13 @@
 - Maybe then use this README as the high level summary sheet we can refer to to review or as a index file
 - or we should just compile all notes here - ets try indiicuivdula seciton notes jsut to kep clean then core write her as learning process
 
-## 2. Sections
+## 2. High level
 
+- Section 1: Accessing Claude
+  - How to connect
+  - What the life cycle on the backend looks like
+  - What are core concepts/covab
+  - What are the core arguments in a 'call' to Claude
+- Section 2:
 
-
-## 2.1 Accessing Claude with the API
-
+ 
