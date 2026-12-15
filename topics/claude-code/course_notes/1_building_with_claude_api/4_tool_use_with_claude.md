@@ -105,25 +105,25 @@ get_current_datetime_schema = ToolParam({
 
 ## 4.5 Handling message blocks
 
-- We we will now call claud ewiht user message + tool schema
-- this is included in the tools arugemt of `client.message.create()` 
-- In the assistant message reply there are multiple peices of conent now
+- We will now call Claude with user message + tool schema
+- this is included in the tools argument of `client.message.create()` 
+- In the assistant message reply there are multiple pieces of content now
   - Text Block "I can help you ... let me find that info for you"
-  - ToolUse Block: informaiton for the user/sever asking it to make a tool call wiht arugemtns and what tool
+  - ToolUse Block: information for the user/server asking it to make a tool call with arguments and what tool
 - Both these blocks need to be appended to the 'conversation' that is passed back and forth with Claude
 
 ![](img/section-4-snip-2__tool-message-blocks.png)
 
 
 
-## 4.6 Step 5 - Sending tool results bback to claude
+## 4.6 Step 5 - Sending tool results back to Claude
 
 - Assistant Message
-  - We run the tool that claude requested to run in the  ToolUseBlock
+  - We run the tool that Claude requested to run in the ToolUseBlock
 - User computation
-  - We feed in the  `ToolUseBlock` parsed int our Tool function
+  - We feed in the `ToolUseBlock` parsed into our Tool function
 - User Message
-  - We reutrnt hte resulves via a `Tool Result Block`
+  - We return the results via a `Tool Result Block`
     - provenance to `ToolUseBlock` via `tool_use_id`
     - contains the results of function call
 
@@ -131,17 +131,17 @@ get_current_datetime_schema = ToolParam({
 
 ## 4.7 Multi-turn conversations with tools
 
-- we wired a single tool arleady; here we introuce how to integrate multip tools into multi-step conversations
+- we wired a single tool already; here we introduce how to integrate multiple tools into multi-step conversations
 - Conversations with tools (while loop)
-  - provide intial list of messages
-  - Feed message into cluade
-    - If claude isnt asking for a tool then we have final answer
-    - If claude wants to use a tool - we runt ool but reuslts int ouser emssage and run again
+  - provide initial list of messages
+  - Feed message into Claude
+    - If Claude isn't asking for a tool then we have final answer
+    - If Claude wants to use a tool - we run tool, put results into user message and run again
 - Refactor Steps
-  - Upgrade `add_user_message` and `add_assistant_message` to handle mutple message blocks
-    - utilize Annthropic SDK - `Message` object
-  - Allow `chat` to receive a list of tools. Also, return the full generate message, not text
-  - Add a `text_from_message` funciton to extract all text from text blcoks from a message
+  - Upgrade `add_user_message` and `add_assistant_message` to handle multiple message blocks
+    - utilize Anthropic SDK - `Message` object
+  - Allow `chat` to receive a list of tools. Also, return the full generated message, not text
+  - Add a `text_from_message` function to extract all text from text blocks from a message
   - Add support for multiple tool calls in a conversation (next lesson)
 
 ![](img/section-4-snip-4__multi-turn-tool-calls.png)
@@ -151,76 +151,76 @@ get_current_datetime_schema = ToolParam({
 ## 4.8 implementing multiple turns
 
 - Orientation
-  - This is last upgrade we need whihc is support conversaitons with multiple tool calls
+  - This is last upgrade we need which is support conversations with multiple tool calls
   - Conversations with tools (while loop)
-    - provide intial list of messages
-    - Feed message into cluade
-      - If claude isnt asking for a tool then we have final answer
-      - If claude wants to use a tool - we runt ool but reuslts int ouser emssage and run again
-  - This lesson we will address the red section and turn it from psuedo code into code
+    - provide initial list of messages
+    - Feed message into Claude
+      - If Claude isn't asking for a tool then we have final answer
+      - If Claude wants to use a tool - we run tool, put results into user message and run again
+  - This lesson we will address the red section and turn it from pseudo code into code
 
 ![](orca-paste-1797347466075-20b26531-0ff3-48c8-a205-86de220228cf.png)
 
-- Implemtnaiton primer
-  - Assistnat message reutns a field called `stop reason` and the value if is `tool_use` inidciats that claude wants to use a tool
-- Impelmtianto
-  - `run_convesation` which is the while loop impoemtnetd
+- Implementation primer
+  - Assistant message returns a field called `stop reason` and the value if it is `tool_use` indicates that Claude wants to use a tool
+- Implementation
+  - `run_conversation` which is the while loop implemented
   - While true
-    - get repsonse from claude
-    - check if response is not tool-us then we end
-    - if it  repsonse is stopped for tool-use
-      - `run_tool()` - takes a Tool USe Block and runs the approrpiate  tool and returns results 
-      - `run_tools()` - takes a lsit of ToolUseBlocks runs iteratively run_tools for eachcandc ompiles results into a single output blcok
+    - get response from Claude
+    - check if response is not tool-use then we end
+    - if its response is stopped for tool-use
+      - `run_tool()` - takes a Tool Use Block and runs the appropriate tool and returns results 
+      - `run_tools()` - takes a list of ToolUseBlocks, iteratively runs run_tool for each and compiles results into a single output block
 
 ## 4.9 Using Multiple Tools
 
-- This is just impletnaiotn lesson
+- This is just implementation lesson
 - just adding the other two tools to `run_tool` 
 - Most work done in the scaffolding above - adding tools is easy
 
 ## 4.10 Fine grained tool calling (Tool calling + Streaming)
 
 - So with tool calling we want to improve UX for streaming so the process is not blocky or not transparent
-- Implemtanition - be ablet o handle  tool calling event
-  - we nee dupdate our `run_conversation()` funcitont o be able to hapndle various chunt types from stremaing
-  - extend from `text` to in clude to handle `input_json`
+- Implementation - be able to handle tool calling event
+  - we need to update our `run_conversation()` function to be able to handle various chunk types from streaming
+  - extend from `text` to include to handle `input_json`
 - Particular Feature Covered Optional - **Fine grained tool calling**
   - Tool call - there is still delay between tool call is done
   - There is a feature which allows within Tool call streaming so there is more real time
-- Context - Deafult tool calling
-  - so the Anthropic API ges the ToolCall request
-  - it then star working and will genreat eoutput JSON
-  - essentaily thre is buffernt step where Claude will wait until a full level of a JON is comepllte then runs JOSN validation then reutnns
-  - so the time gap or buffer is cause by the 'wait for jOSN to validate' then send back
+- Context - Default tool calling
+  - so the Anthropic API gets the ToolCall request
+  - it then starts working and will generate output JSON
+  - essentially there is a buffering step where Claude will wait until a full level of a JSON is complete then runs JSON validation then returns
+  - so the time gap or buffer is cause by the 'wait for JSON to validate' then send back
 - Fine grain tool calling
-  - is a tool calling configuration you can set where this buffer segmetn where Claude is geneiton JSON and then vadliantes thens end s - the validaiton is turn off
-  - So CLaude can send in teal tie the chunks of JSON that is being generated
-  - Implcaitions - code on server NEEDS TO AHVE INVALID JSON ERROR VALIDATION
+  - is a tool calling configuration you can set where this buffer segment where Claude is generating JSON and then validates then sends - the validation is turned off
+  - So Claude can send in real time the chunks of JSON that is being generated
+  - Implications - code on server NEEDS TO HAVE INVALID JSON ERROR VALIDATION
 
 ## 4.11 The text edit tool
 
-- orietnation
-  - caldue by deualt has a `text eidtor tool` (anying you can do in text editor)
-  - allows it act liek a software engineer
-  - Only the json schema part is built into claude (vs the tool function it self)
-  - we still have to add a a def funciton for this e.g. create-new-file
-- Implemtiantion
-  - Write hte tool function - implment int he jupyter notebook that incldues a class with methods
-  - we need to assa tool schema spefici to waht model (just osme overhead thats required) this ist he points so a few paramteres 
-    - type ane name (speific to model)
+- orientation
+  - Claude by default has a `text editor tool` (anything you can do in text editor)
+  - allows it to act like a software engineer
+  - Only the json schema part is built into claude (vs the tool function itself)
+  - we still have to add a def function for this e.g. create-new-file
+- Implementation
+  - Write the tool function - implement in the jupyter notebook that includes a class with methods
+  - we need to add a tool schema specific to what model (just some overhead that's required) this is the points so a few parameters 
+    - type and name (specific to model)
 
 ## 4.12 Web search tool
 
 - web tool
   - Another built in tool
-  - We do not need to proivd eimplemtianot both the shcema and the funciotn is compeltely built into claude
-  - the only thing we need to provide ia teool schema pointer (model) type ane name -   so a few paramteres (speific to model)
+  - We do not need to provide implementation; both the schema and the function are completely built into Claude
+  - the only thing we need to provide is a tool schema pointer (model) type and name - so a few parameters (specific to model)
 - Response
-  - text block - claude deidioes to use webs erach
-  - servertool use block
-  - websearchtoollrestulsblock - one per result
+  - text block - Claude decides to use web search
+  - server tool use block
+  - web search tool results block - one per result
   - text block - answer with citation
-- as a developer we can choose how to 'present' the repsones lik citaiotns and stuff. rich infomraitno we chose how to dispaly it
+- as a developer we can choose how to 'present' the responses like citations and stuff. rich information we choose how to display it
 
 ---
 
