@@ -21,7 +21,7 @@
 - Section 2: Prompt Evaluation
   - Prompt evaluation is a field of agentic engineering where we quantitatively and robusts test how well a prompt produces effect output
   - There are a few major steps
-    - Draft prompt (e.g. `Do a task)
+    - Draft prompt (e.g. \`Do a task)
     - generate Test dataset of test cases for the prompt (e.g. task)
     - For each case generate output by feeding prompt +  test case in to claude
     - For each output score it (human, model, code)
@@ -41,4 +41,6 @@
     - Be specific (guidelines and steps
     - Use XML to give structure to large prompts
     - Give examples (good for edge cases)
+- Section 4: Tool use with Claude
+  - 
 
