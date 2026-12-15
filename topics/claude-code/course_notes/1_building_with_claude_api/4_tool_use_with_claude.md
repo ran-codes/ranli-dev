@@ -164,15 +164,63 @@ get_current_datetime_schema = ToolParam({
 - Implemtnaiton primer
   - Assistnat message reutns a field called `stop reason` and the value if is `tool_use` inidciats that claude wants to use a tool
 - Impelmtianto
-  -  `run_convesation` which is the while loop impoemtnetd
-    - While true
-      - get repsonse from claude
-      - check if response is not tool-us then we end
-      - if it  repsonse is stopped for tool-use
-        - `run_tool()` - takes a Tool USe Block and runs the approrpiate  tool and returns results 
-        - `run_tools()` - takes a lsit of ToolUseBlocks runs iteratively run\_tools for eachcandc ompiles results into a single output blcok
+  - `run_convesation` which is the while loop impoemtnetd
+  - While true
+    - get repsonse from claude
+    - check if response is not tool-us then we end
+    - if it  repsonse is stopped for tool-use
+      - `run_tool()` - takes a Tool USe Block and runs the approrpiate  tool and returns results 
+      - `run_tools()` - takes a lsit of ToolUseBlocks runs iteratively run_tools for eachcandc ompiles results into a single output blcok
 
-## 4.9 Using Multipl Tools
+## 4.9 Using Multiple Tools
+
+- This is just impletnaiotn lesson
+- just adding the other two tools to `run_tool` 
+- Most work done in the scaffolding above - adding tools is easy
+
+## 4.10 Fine grained tool calling (Tool calling + Streaming)
+
+- So with tool calling we want to improve UX for streaming so the process is not blocky or not transparent
+- Implemtanition - be ablet o handle  tool calling event
+  - we nee dupdate our `run_conversation()` funcitont o be able to hapndle various chunt types from stremaing
+  - extend from `text` to in clude to handle `input_json`
+- Particular Feature Covered Optional - **Fine grained tool calling**
+  - Tool call - there is still delay between tool call is done
+  - There is a feature which allows within Tool call streaming so there is more real time
+- Context - Deafult tool calling
+  - so the Anthropic API ges the ToolCall request
+  - it then star working and will genreat eoutput JSON
+  - essentaily thre is buffernt step where Claude will wait until a full level of a JON is comepllte then runs JOSN validation then reutnns
+  - so the time gap or buffer is cause by the 'wait for jOSN to validate' then send back
+- Fine grain tool calling
+  - is a tool calling configuration you can set where this buffer segmetn where Claude is geneiton JSON and then vadliantes thens end s - the validaiton is turn off
+  - So CLaude can send in teal tie the chunks of JSON that is being generated
+  - Implcaitions - code on server NEEDS TO AHVE INVALID JSON ERROR VALIDATION
+
+## 4.11 The text edit tool
+
+- orietnation
+  - caldue by deualt has a `text eidtor tool` (anying you can do in text editor)
+  - allows it act liek a software engineer
+  - Only the json schema part is built into claude (vs the tool function it self)
+  - we still have to add a a def funciton for this e.g. create-new-file
+- Implemtiantion
+  - Write hte tool function - implment int he jupyter notebook that incldues a class with methods
+  - we need to assa tool schema spefici to waht model (just osme overhead thats required) this ist he points so a few paramteres 
+    - type ane name (speific to model)
+
+## 4.12 Web search tool
+
+- web tool
+  - Another built in tool
+  - We do not need to proivd eimplemtianot both the shcema and the funciotn is compeltely built into claude
+  - the only thing we need to provide ia teool schema pointer (model) type ane name -   so a few paramteres (speific to model)
+- Response
+  - text block - claude deidioes to use webs erach
+  - servertool use block
+  - websearchtoollrestulsblock - one per result
+  - text block - answer with citation
+- as a developer we can choose how to 'present' the repsones lik citaiotns and stuff. rich infomraitno we chose how to dispaly it
 
 ---
 
