@@ -112,4 +112,47 @@ get_current_datetime_schema = ToolParam({
   - ToolUse Block: informaiton for the user/sever asking it to make a tool call wiht arugemtns and what tool
 - Both these blocks need to be appended to the 'conversation' that is passed back and forth with Claude
 
-![](orca-paste-1797346281904-b20bd9c9-b14e-4959-b113-b8596ce6241e.png)
+![](img/section-4-snip-2__tool-message-blocks.png)
+
+
+
+## 4.6 Step 5 - Sending tool results bback to claude
+
+- Assistant Message
+  - We run the tool that claude requested to run in the  ToolUseBlock
+- User computation
+  - We feed in the  `ToolUseBlock` parsed int our Tool function
+- User Message
+  - We reutrnt hte resulves via a `Tool Result Block`
+    - provenance to `ToolUseBlock` via `tool_use_id`
+    - contains the results of function call
+
+![](img/section-4-snip-3__tool-result-flow.png)
+
+## 4.7 Multi-turn conversations with tools
+
+- we wired a single tool arleady; here we introuce how to integrate multip tools into multi-step conversations
+- Conversations with tools (while loop)
+  - provide intial list of messages
+  - Feed message into cluade
+    - If claude isnt asking for a tool then we have final answer
+    - If claude wants to use a tool - we runt ool but reuslts int ouser emssage and run again
+- Refactor Steps
+  - Upgrade `add_user_message` and `add_assistant_message` to handle mutple message blocks
+    - utilize Annthropic SDK - `Message` object
+  - Allow `chat` to receive a list of tools. Also, return the full generate message, not text
+  - Add a `text_from_message` funciton to extract all text from text blcoks from a message
+  - Add support for multiple tool calls in a conversation (next lesson)
+  - ![](orca-paste-1797347255640-e4f5278e-6bdb-4915-a1a6-423da3996984.png)
+
+
+
+&nbsp;
+
+&nbsp;
+
+---
+
+# Appendix
+
+- Placeholder
