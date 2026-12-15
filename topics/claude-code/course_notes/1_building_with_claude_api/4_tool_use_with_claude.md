@@ -159,7 +159,7 @@ get_current_datetime_schema = ToolParam({
       - If Claude wants to use a tool - we run tool, put results into user message and run again
   - This lesson we will address the red section and turn it from pseudo code into code
 
-![](orca-paste-1797347466075-20b26531-0ff3-48c8-a205-86de220228cf.png)
+![](img/section-4-snip-5__run-conversation-pseudo-code.png)
 
 - Implementation primer
   - Assistant message returns a field called `stop reason` and the value if it is `tool_use` indicates that Claude wants to use a tool

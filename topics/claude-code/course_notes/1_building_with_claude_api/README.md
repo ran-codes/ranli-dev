@@ -59,4 +59,6 @@
     - Web search tool
       - Both tool schema and implementation native to Claude
       - You still need to have the right pointer schema
+  - Section 5: RAG and Agentic Search
+    - 
 
