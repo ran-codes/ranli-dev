@@ -16,3 +16,24 @@
 
 
 
+## 4.2 Project Overview
+
+- Goal for Toll Use Project
+  - Small project to learn
+  - Goal: teach Claude to set reminders
+  - This will require 3-4 custom tools
+
+- Why is hard?
+  - Claude doe snot exaact time/date (e.g. 24 hours from now)
+  - Claude doens handle time based addition well
+  - Claude doesnt know how to et a remintder
+- Tools we need
+  - Get the current date time
+  - Add duraiton to date time
+  - Set a reminder tool
+
+
+
+## 4.3 Tool Function
+
+- 
