@@ -22,7 +22,6 @@
   - Small project to learn
   - Goal: teach Claude to set reminders
   - This will require 3-4 custom tools
-
 - Why is it hard?
   - Claude does not know exact time/date (e.g. 24 hours from now)
   - Claude doesn't handle time based addition well
@@ -101,3 +100,16 @@ get_current_datetime_schema = ToolParam({
 
 
 ```
+
+
+
+## 4.5 Handling message blocks
+
+- We we will now call claud ewiht user message + tool schema
+- this is included in the tools arugemt of `client.message.create()` 
+- In the assistant message reply there are multiple peices of conent now
+  - Text Block "I can help you ... let me find that info for you"
+  - ToolUse Block: informaiton for the user/sever asking it to make a tool call wiht arugemtns and what tool
+- Both these blocks need to be appended to the 'conversation' that is passed back and forth with Claude
+
+![](orca-paste-1797346281904-b20bd9c9-b14e-4959-b113-b8596ce6241e.png)
