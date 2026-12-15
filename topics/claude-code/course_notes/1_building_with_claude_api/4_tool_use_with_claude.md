@@ -143,13 +143,36 @@ get_current_datetime_schema = ToolParam({
   - Allow `chat` to receive a list of tools. Also, return the full generate message, not text
   - Add a `text_from_message` funciton to extract all text from text blcoks from a message
   - Add support for multiple tool calls in a conversation (next lesson)
-  - ![](orca-paste-1797347255640-e4f5278e-6bdb-4915-a1a6-423da3996984.png)
+
+![](img/section-4-snip-4__multi-turn-tool-calls.png)
 
 
 
-&nbsp;
+## 4.8 implementing multiple turns
 
-&nbsp;
+- Orientation
+  - This is last upgrade we need whihc is support conversaitons with multiple tool calls
+  - Conversations with tools (while loop)
+    - provide intial list of messages
+    - Feed message into cluade
+      - If claude isnt asking for a tool then we have final answer
+      - If claude wants to use a tool - we runt ool but reuslts int ouser emssage and run again
+  - This lesson we will address the red section and turn it from psuedo code into code
+
+![](orca-paste-1797347466075-20b26531-0ff3-48c8-a205-86de220228cf.png)
+
+- Implemtnaiton primer
+  - Assistnat message reutns a field called `stop reason` and the value if is `tool_use` inidciats that claude wants to use a tool
+- Impelmtianto
+  -  `run_convesation` which is the while loop impoemtnetd
+    - While true
+      - get repsonse from claude
+      - check if response is not tool-us then we end
+      - if it  repsonse is stopped for tool-use
+        - `run_tool()` - takes a Tool USe Block and runs the approrpiate  tool and returns results 
+        - `run_tools()` - takes a lsit of ToolUseBlocks runs iteratively run\_tools for eachcandc ompiles results into a single output blcok
+
+## 4.9 Using Multipl Tools
 
 ---
 
