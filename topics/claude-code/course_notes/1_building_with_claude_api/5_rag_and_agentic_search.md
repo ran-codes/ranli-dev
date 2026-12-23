@@ -31,13 +31,30 @@
   - how we chunk effects quality of RAG results
 - Chunking Strategies (3 main ones)
   - Size Based
-    - just divide into stirngs of equal length
+    - just divide into strings of equal length
   - Structure based
   - Semantic based
 - Size based chunking
-  - E.g. our source doucemnts has 325 charhacters we could get 3 chunks
+  - E.g. our source documents has 325 characters we could get 3 chunks
   - Pros
     - Easy to implement
   - Cons
     - Cut off text
-    - Each chunk lacks ontext
+    - Each chunk lacks context
+  - Mitgations
+    - Overlap stratedy , but incldue a little overlap (+ or -  50 hcaracters)
+      - cons - has duplciated text but
+      - pros -  alittle more conext
+- Structure based
+  - Divide test because on structure (paragraph ... etc)
+    - easy with markdown
+  - Cons
+    - Often docuemtns dont have structure syntax (markdown)
+    - so very hard to impleent when ehre ar eno gaurentees that docuemnts have 'strucuture syntax'
+- Semantic base chunking
+  - Divide text into groups of related sentences of sections
+  - Cons
+    - require undestanding of individual sentiveis
+    - Comptuational epxensive but more relevant chunks
+- These are not hte only omptions... there are almost infite awy sto comobing or impleito other strategies
+- 
